@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Spaceman Pattern Analyzer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* VIDEO LOGO CONTAINER - DIAM */
+        .logo-video-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+            position: relative;
+            background: #000;
+        }
+
+        /* BORDER GRADIENT DIAM */
+        .logo-video-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            z-index: -1;
+            /* TIDAK ADA ANIMASI - DIAM */
+        }
+
+        .logo-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        /* Fallback jika video gak bisa load */
+        .video-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #0f172a, #1e293b);
+            color: var(--primary);
+            font-size: 14px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .video-fallback i {
+            font-size: 48px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .login-header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid #334155;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .password-container {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .security-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+            padding: 15px;
+            background: rgba(30, 41, 59, 0.3);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .security-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .security-item i {
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .security-item span {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .live-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(30, 41, 59, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .stat-card i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Error Message */
+        .error-message {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Video Controls Hidden */
+        .logo-video::-webkit-media-controls {
+            display: none !important;
+        }
+
+        .logo-video::-webkit-media-controls-start-playback-button {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+            
+            .security-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .live-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-video-container {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Header -->
+        <div class="login-header">
+            <!-- VIDEO LOGO - DIAM -->
+            <div class="logo-video-container">
+                <video class="logo-video" autoplay loop muted playsinline>
+                    <source src="vidio.mp4" type="video/mp4">
+                    <source src="vidio.webm" type="video/webm">
+                    <!-- Fallback jika video tidak bisa dimuat -->
+                    <div class="video-fallback">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Loading Video...</span>
+                    </div>
+                </video>
+            </div>
+            
+            <h1><i class="fas fa-user-shield"></i> SECURE LOGIN</h1>
+            <p>Access AI Pattern Analysis Dashboard</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="errorText">Invalid credentials</span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username"><i class="fas fa-user-tie"></i> Username</label>
+                <input type="text" id="username" placeholder="Enter username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password"><i class="fas fa-key"></i> Password</label>
+                <div class="password-container">
+                    <input type="password" id="password" placeholder="Enter password" required>
+                    <button type="button" class="toggle-password" onclick="togglePassword()">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="login-btn" id="loginBtn">
+                <i class="fas fa-sign-in-alt"></i> LOGIN TO DASHBOARD
+            </button>
+        </form>
+
+        <!-- Security Info -->
+        <div class="security-info">
+            <div class="security-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>256-bit SSL</span>
+            </div>
+            <div class="security-item">
+                <i class="fas fa-lock"></i>
+                <span>End-to-End Encrypted</span>
+            </div>
+            <div class="security-item">
+                <i class="fas fa-history"></i>
+                <span>Last Login: Now</span>
+            </div>
+        </div>
+
+        <!-- Live Stats -->
+        <div class="live-stats">
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>94.7%</h3>
+                <p>Success Rate</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3>328</h3>
+                <p>Active Users</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-note">
+            <p><i class="fas fa-info-circle"></i> Secure login system with real-time validation</p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle Password Visibility
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.querySelector('.toggle-password i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.className = 'fas fa-eye';
+            }
+        }
+
+        // Handle video loading
+        const logoVideo = document.querySelector('.logo-video');
+        const videoFallback = document.querySelector('.video-fallback');
+        
+        logoVideo.addEventListener('loadeddata', function() {
+            videoFallback.style.display = 'none';
+        });
+        
+        logoVideo.addEventListener('error', function() {
+            videoFallback.style.display = 'flex';
+            videoFallback.innerHTML = `
+                <i class="fas fa-video-slash"></i>
+                <span>Video unavailable<br>
+                <small style="font-size: 12px; color: #94a3b8;">Using fallback</small></span>
+            `;
+        });
+
+        // Auto-play video dengan sound muted
+        logoVideo.muted = true;
+        logoVideo.play().catch(e => {
+            console.log("Video autoplay failed:", e);
+            videoFallback.style.display = 'flex';
+        });
+
+        // Form Submission
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            
+            // Clear previous error
+            errorMessage.style.display = 'none';
+            
+            // Show loading state
+            const originalHTML = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<span class="loading"></span> AUTHENTICATING...';
+            loginBtn.disabled = true;
+            
+            // Simulate network delay
+            setTimeout(() => {
+                // Check credentials
+                if (username === 'pola gacor' && password === 'pola gacor22') {
+                    // Successful login
+                    loginBtn.innerHTML = '<i class="fas fa-check"></i> ACCESS GRANTED';
+                    loginBtn.style.background = 'linear-gradient(135deg, var(--success), #059669)';
+                    
+                    // Redirect after success animation
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                    
+                } else {
+                    // Failed login
+                    loginBtn.innerHTML = '<i class="fas fa-times"></i> LOGIN FAILED';
+                    loginBtn.style.background = 'linear-gradient(135deg, var(--danger), #dc2626)';
+                    
+                    // Show error message
+                    errorText.textContent = 'Invalid username or password';
+                    errorMessage.style.display = 'block';
+                    
+                    // Reset button after 2 seconds
+                    setTimeout(() => {
+                        loginBtn.innerHTML = originalHTML;
+                        loginBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--secondary))';
+                        loginBtn.disabled = false;
+                        
+                        // Hide error message after 3 seconds
+                        setTimeout(() => {
+                            errorMessage.style.display = 'none';
+                        }, 3000);
+                    }, 2000);
+                }
+            }, 1500);
+        });
+
+        // Live stats update simulation
+        setInterval(() => {
+            const userCount = document.querySelector('.stat-card:nth-child(2) h3');
+            const currentCount = parseInt(userCount.textContent);
+            const randomChange = Math.floor(Math.random() * 5) - 2;
+            const newCount = Math.max(320, currentCount + randomChange);
+            userCount.textContent = newCount;
+        }, 5000);
+
+        // Focus on username field when page loads
+        window.onload = function() {
+            document.getElementById('username').focus();
+            
+            // VIDEO DIAM - TIDAK ADA ANIMASI
+            const videoContainer = document.querySelector('.logo-video-container');
+            videoContainer.style.animation = 'none'; // DIAM TANPA BERPUTAR
+        };
+    </script>
+</body>
+</html>
